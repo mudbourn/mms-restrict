@@ -102,7 +102,8 @@ public final class RecipeFilter {
         try {
             List<RecipeDisplay> displays = holder.value().display();
             if (displays.isEmpty()) {
-                warnOnce(type, "yields no displays", null);
+                // Special recipes such as map cloning and firework stars show nothing, so only their name rules apply.
+                LOG.debug("Recipe {} has no displays, only name rules apply to it", holder.id().identifier());
             }
             for (RecipeDisplay display : displays) {
                 for (ItemStack stack : display.result().resolveForStacks(context)) {
