@@ -344,8 +344,8 @@
     {
       "name": "fantasy-armor-embargo",
       "match": ["fantasy_armor:*"],
-      "layers": ["obtain", "hide"],
-      "reason": "Fantasy Armor is vanity only, given by mms-vanity kits"
+      "layers": ["obtain", "hide", "use", "sweep"],
+      "reason": "Fantasy Armor is referenced for its assets only; mms-vanity clones replace its items"
     }
   ]
 }
