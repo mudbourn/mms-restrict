@@ -3,7 +3,8 @@
   "package": "info.mudbourn.mmsrestrict.mixin.hide",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "CreativeModeTabsAccessor"
+    "CreativeModeTabsAccessor",
+    "JeiEmptyTabMixin"
   ],
   "injectors": {
     "defaultRequire": 1
