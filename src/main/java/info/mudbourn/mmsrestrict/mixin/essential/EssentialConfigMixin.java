@@ -16,6 +16,11 @@ public abstract class EssentialConfigMixin {
         cir.setReturnValue(false);
     }
 
+    @Inject(method = {"getUpdateModal", "getAutoUpdate", "getSendServerUpdates"}, at = @At("HEAD"), cancellable = true, require = 0)
+    private void mmsRestrict$noUpdatePrompts(CallbackInfoReturnable<Boolean> cir) {
+        cir.setReturnValue(false);
+    }
+
     @Inject(method = "getShowEssentialIndicatorOnNametag", at = @At("HEAD"), cancellable = true, require = 0)
     private void mmsRestrict$noNametagIndicator(CallbackInfoReturnable<Boolean> cir) {
         cir.setReturnValue(false);

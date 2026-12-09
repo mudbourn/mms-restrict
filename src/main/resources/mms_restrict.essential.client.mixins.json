@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "info.mudbourn.mmsrestrict.essential.EssentialMixinPlugin",
   "client": [
+    "AutoUpdateMixin",
     "CommandRegistryMixin",
     "EmoteCapeMixin",
     "EssentialConfigMixin",
