@@ -1,0 +1,11 @@
+{
+  "required": false,
+  "package": "info.mudbourn.mmsrestrict.mixin.loot",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CabinMapLootMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

@@ -25,6 +25,7 @@
     "mms_restrict.equipment.mixins.json",
     "mms_restrict.structures.mixins.json",
     "mms_restrict.spawns.mixins.json",
+    "mms_restrict.loot.mixins.json",
     {
       "config": "mms_restrict.hide.client.mixins.json",
       "environment": "client"
