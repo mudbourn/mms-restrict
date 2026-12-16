@@ -48,3 +48,5 @@ jar {
         rename { "${it}_${project.base.archivesName.get()}" }
     }
 }
+
+apply from: "${providers.gradleProperty('mmsSiblingRoot').getOrElse('..')}/mms-pack/scripts/dev-mods.gradle"
