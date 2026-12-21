@@ -110,9 +110,7 @@ public record RestrictConfig(
         // Recipe ids removed whatever they make; '*' matches any run of characters.
         List<java.util.regex.Pattern> recipes = new ArrayList<>();
         for (JsonElement element : GsonHelper.getAsJsonArray(json, "recipes", new JsonArray())) {
-            String raw = element.getAsString();
-            recipes.add(java.util.regex.Pattern.compile(java.util.Arrays.stream(raw.split("\\*", -1))
-                .map(java.util.regex.Pattern::quote).collect(java.util.stream.Collectors.joining(".*"))));
+            recipes.add(Match.glob(element.getAsString()));
         }
 
         Set<Layer> layers = EnumSet.noneOf(Layer.class);
