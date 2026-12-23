@@ -1,6 +1,7 @@
 package info.mudbourn.mmsrestrict.sweep;
 
 import info.mudbourn.mmsrestrict.Layer;
+import info.mudbourn.mmsrestrict.Refunds;
 import info.mudbourn.mmsrestrict.RestrictApi;
 import info.mudbourn.mmsrestrict.Rule;
 import info.mudbourn.mmsrestrict.Stat;
@@ -22,17 +23,12 @@ import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 public final class Sweep {
 
     private static final Logger LOG = LoggerFactory.getLogger("mms_restrict");
     private static final boolean TRINKETS = FabricLoader.getInstance().isModLoaded("trinkets");
-
-    private static final Set<String> UNRESOLVED = ConcurrentHashMap.newKeySet();
 
     private static int ticks;
 
@@ -124,7 +120,7 @@ public final class Sweep {
         rules.forEach(rule -> rule.add(Stat.SWEPT, stack.getCount()));
 
         Rule refundRule = rules.stream().filter(rule -> rule.refunds().containsKey(id)).findFirst().orElse(null);
-        Item refundItem = refundRule == null ? null : resolveRefund(refundRule, id);
+        Item refundItem = refundRule == null ? null : Refunds.resolve(refundRule, id);
         int refundTotal = refundItem == null ? 0 : stack.getCount() * refundRule.refunds().get(id).count();
         String refundText = refundItem == null ? "" : ", refund " + BuiltInRegistries.ITEM.getKey(refundItem) + " x" + refundTotal;
 
@@ -146,15 +142,6 @@ public final class Sweep {
         }
         refundRule.add(Stat.REFUNDS, refundTotal);
         return new Result(Kind.REMOVE, refund(player, refundItem, refundTotal));
-    }
-
-    private static Item resolveRefund(Rule rule, Identifier swept) {
-        Identifier target = rule.refunds().get(swept).item();
-        Optional<Item> item = BuiltInRegistries.ITEM.getOptional(target);
-        if (item.isEmpty() && UNRESOLVED.add(rule.name() + "/" + swept)) {
-            LOG.warn("Rule '{}': refund '{}' for '{}' is not an item, deleting without refund", rule.name(), target, swept);
-        }
-        return item.orElse(null);
     }
 
     // Returns the stack for the swept slot; whatever exceeds one stack goes to the inventory, then the ground.
