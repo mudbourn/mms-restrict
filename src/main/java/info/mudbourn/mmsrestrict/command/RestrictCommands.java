@@ -8,6 +8,7 @@ import info.mudbourn.mmsrestrict.Rule;
 import info.mudbourn.mmsrestrict.StartupReport;
 import info.mudbourn.mmsrestrict.Stat;
 import info.mudbourn.mmsrestrict.net.RestrictNetworking;
+import info.mudbourn.mmsrestrict.terrain.TerrainCommands;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -41,6 +42,11 @@ public final class RestrictCommands {
                 .then(Commands.literal("check")
                     .then(Commands.argument("id", StringArgumentType.greedyString())
                         .executes(RestrictCommands::check)))
+                .then(TerrainCommands.biome(buildContext))
+                .then(TerrainCommands.chunks())
+                .then(TerrainCommands.undo())
+                .then(TerrainCommands.status())
+                .then(TerrainCommands.cancel())
         ));
     }
 

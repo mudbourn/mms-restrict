@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "info.mudbourn.mmsrestrict.mixin.terrain",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlenderMixin",
+    "SerializableChunkDataInvoker",
+    "ServerLevelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
